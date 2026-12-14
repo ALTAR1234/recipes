@@ -24,3 +24,10 @@ Test run (uses a throwaway data folder, saves screenshots to `screenshots/`):
 ```
 RECIPES_DATA_DIR=<empty folder> RECIPES_TEST=tools/test.cjs npx electron .
 ```
+
+## Mac
+
+A Mac build has to be made on a Mac. Either run `sh build-mac.sh` on a Mac (needs Node 20+), or push this
+repo to GitHub and run the **Mac build** workflow (Actions tab), which uploads the `.dmg` files.
+The app is not notarized: on first open, right-click Recipes › Open, or run
+`xattr -cr /Applications/Recipes.app`.
