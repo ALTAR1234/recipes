@@ -1,0 +1,43 @@
+{
+  "name": "recipes",
+  "productName": "Recipes",
+  "version": "1.0.0",
+  "description": "Recipes: your recipes, cooking mode with timers, and where to buy every ingredient. Everything stays on this PC.",
+  "main": "main.cjs",
+  "author": "ALTAR1234",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.aireason.recipes",
+    "productName": "Recipes",
+    "executableName": "Recipes",
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "ui/**",
+      "icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "Recipes"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.2.1",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}

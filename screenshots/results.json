@@ -1,0 +1,107 @@
+[
+ {
+  "name": "YouTube link read (title, channel, thumbnail)",
+  "ok": true,
+  "info": "{\"title\":\"Spaghetti Carbonara\",\"video\":\"Stop Using Cream! The ONLY Way to Make Carbonara\",\"author\":\"Vincenzo's Plate\",\"ings\":7,\"steps\":13,\"thumb\":\"recipe://img/yt-AvO8UPbIH30.jpg\",\"links\":[\"youtube https://www.youtube.com/watch?v=AvO8UPbIH30\",\"web https://www.vincenzosplate.com/spaghetti-carbonara-recipe/\"],\"found\":[\"the recipe page linked in the video (vincenzosplate.com)\"],\"notes\":[]}"
+ },
+ {
+  "name": "YouTube recipe has ingredients and steps",
+  "ok": true,
+  "info": "7 ingredients, 13 steps from the recipe page linked in the video (vincenzosplate.com)"
+ },
+ {
+  "name": "Video shown as thumbnail card",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Website JSON-LD recipe read",
+  "ok": true,
+  "info": "{\"title\":\"Good Old-Fashioned Pancakes\",\"ings\":7,\"steps\":5,\"photo\":\"recipe://img/6806956274bb26adcb73.jpg\",\"serv\":8,\"min\":20,\"found\":[\"recipe data on allrecipes.com\"],\"notes\":[]}"
+ },
+ {
+  "name": "Times found in typed steps",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "One-tap timer buttons on steps",
+  "ok": true,
+  "info": "8 min, 5 min, 10 min, 1 hr 15 min, 10–15 min"
+ },
+ {
+  "name": "Servings scale amounts",
+  "ok": true,
+  "info": "2⅔ lb"
+ },
+ {
+  "name": "Edit saved",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Link attached to recipe",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Search by ingredient",
+  "ok": true,
+  "info": "Sunday Beef Stew (Grandma’s) | Spaghetti Carbonara"
+ },
+ {
+  "name": "Tag filter (From YouTube)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "What can I make shows matches",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Where to buy store links",
+  "ok": true,
+  "info": "Trader Joe's, Walmart, Target, Kroger, Amazon, Instacart, Costco, Whole Foods"
+ },
+ {
+  "name": "Shopping list built and ticked",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Screen stays awake while cooking",
+  "ok": true,
+  "info": "display sleep blocked"
+ },
+ {
+  "name": "Several timers running at once",
+  "ok": true,
+  "info": "10 min, 1 hr 15 min, Taste test"
+ },
+ {
+  "name": "Timer finishes with alert",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Screen-awake released after cooking",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Backup export (with photos)",
+  "ok": true,
+  "info": "3 recipes, 3 photos"
+ },
+ {
+  "name": "Backup import restores recipes",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Delete recipe",
+  "ok": true,
+  "info": ""
+ }
+]

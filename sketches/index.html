@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recipes — screen sketches</title>
+<style>
+:root{
+  --orange:#EE6A1A; --orange-d:#D4520A; --orange-soft:#FFF1E6;
+  --blue:#1C64D9; --blue-d:#174FAD; --blue-soft:#EAF2FF;
+  --ink:#13203A; --ink-2:#33415C; --muted:#4D5A73; --line:rgba(19,32,58,.10);
+  --green:#168A4A;
+  --r-lg:22px; --r-md:16px; --r-sm:12px;
+  --font:"Segoe UI Variable Display","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:#E9EDF4;color:var(--ink);padding:48px 0 80px}
+.page-head{width:1280px;margin:0 auto 28px}
+.page-head h1{font-size:34px;font-weight:700;letter-spacing:-.4px}
+.page-head p{font-size:18px;color:var(--muted);margin-top:6px;max-width:900px;line-height:1.5}
+.swatches{display:flex;gap:14px;margin-top:16px}
+.sw{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink-2);background:#fff;border-radius:999px;padding:6px 14px 6px 6px}
+.sw i{width:26px;height:26px;border-radius:50%;display:block;border:1px solid var(--line)}
+.label{width:1280px;margin:46px auto 14px;display:flex;align-items:baseline;gap:14px}
+.label b{font-size:15px;font-weight:700;color:#fff;background:var(--ink);border-radius:999px;padding:5px 13px}
+.label span{font-size:22px;font-weight:650}
+.label em{font-style:normal;color:var(--muted);font-size:16px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- app frame ---------- */
+.app{width:1280px;height:800px;margin:0 auto;border-radius:14px;overflow:hidden;position:relative;
+  box-shadow:0 30px 80px rgba(19,32,58,.22),0 0 0 1px rgba(19,32,58,.08);
+  background:
+    radial-gradient(620px 460px at 6% -4%, rgba(255,150,80,.42), transparent 70%),
+    radial-gradient(700px 520px at 104% 104%, rgba(70,140,255,.34), transparent 70%),
+    radial-gradient(520px 380px at 62% 30%, rgba(255,214,180,.35), transparent 70%),
+    linear-gradient(160deg,#FBFCFE 0%,#F3F6FB 100%);
+  display:grid;grid-template-columns:272px 1fr;grid-template-rows:44px 1fr}
+.titlebar{grid-column:1/3;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:15px;font-weight:600;color:var(--ink-2)}
+.titlebar .logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(150deg,#FF8A3D,#E2560C);display:grid;place-items:center;color:#fff;box-shadow:0 3px 8px rgba(226,86,12,.35)}
+.titlebar .logo svg{width:16px;height:16px}
+.titlebar .wc{margin-left:auto;display:flex;gap:28px;color:var(--ink-2);font-size:14px;padding-right:6px}
+
+.glass{
+  background:linear-gradient(180deg,rgba(255,255,255,.80),rgba(255,255,255,.58));
+  -webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,.35),0 10px 34px rgba(19,32,58,.09),0 1px 2px rgba(19,32,58,.06);
+  border-radius:var(--r-lg)}
+
+/* sidebar */
+.side{margin:0 0 16px 16px;padding:16px 12px;display:flex;flex-direction:column;gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 22px;border-radius:16px;font:650 18px var(--font);border:0;white-space:nowrap}
+.btn.primary{color:#fff;background:linear-gradient(180deg,#FA7B2C,#E2560C);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px rgba(226,86,12,.32)}
+.btn.blue{color:#fff;background:linear-gradient(180deg,#2F78EE,#1C5FCF);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 20px rgba(28,95,207,.28)}
+.btn.ghost{color:var(--blue-d);background:rgba(255,255,255,.75);border:1.5px solid rgba(28,100,217,.30)}
+.btn.plain{color:var(--ink);background:rgba(255,255,255,.7);border:1px solid var(--line)}
+.btn.sm{height:46px;font-size:17px;padding:0 16px;border-radius:13px}
+.side .btn{width:100%;margin-bottom:10px}
+.nav{white-space:nowrap;display:flex;align-items:center;gap:14px;height:54px;padding:0 14px;border-radius:14px;font-size:18px;font-weight:550;color:var(--ink-2)}
+.nav.on{background:linear-gradient(180deg,rgba(255,241,230,.95),rgba(255,231,212,.85));color:var(--orange-d);font-weight:700;box-shadow:inset 0 0 0 1px rgba(238,106,26,.22)}
+.nav .count{margin-left:auto;font-size:15px;font-weight:700;color:var(--blue-d);background:var(--blue-soft);border-radius:999px;padding:2px 10px}
+.side .foot{margin-top:auto;font-size:15px;color:var(--muted);padding:10px 14px;line-height:1.4;display:flex;gap:10px;align-items:center}
+
+.main{padding:0 20px 16px 18px;overflow:hidden;display:flex;flex-direction:column;gap:16px;min-height:0}
+h2.title{font-size:32px;font-weight:700;letter-spacing:-.5px}
+.sub{font-size:18px;color:var(--muted)}
+.search{display:flex;align-items:center;gap:14px;height:62px;padding:0 20px;font-size:19px;color:var(--muted);border-radius:18px}
+.search svg{color:var(--blue)}
+.search .kbd{margin-left:auto;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:3px 8px;color:var(--muted)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-radius:999px;font-size:17px;font-weight:600;color:var(--ink-2);background:rgba(255,255,255,.72);border:1px solid rgba(19,32,58,.10)}
+.chip.on{background:var(--blue);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(28,100,217,.28)}
+.chip svg{width:20px;height:20px}
+.yt{display:inline-flex;align-items:center;gap:6px}
+.ytlogo{width:28px;height:20px;border-radius:6px;background:#FF0033;display:grid;place-items:center}
+.ytlogo:after{content:"";border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+
+/* library */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border-radius:20px;overflow:hidden;padding:0}
+.card .ph{height:150px;background-size:cover;background-position:center;position:relative}
+.card .ph .badge{position:absolute;left:12px;top:12px;font-size:15px;font-weight:650;color:var(--ink);background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-radius:999px;padding:5px 11px;display:flex;gap:6px;align-items:center}
+.card .ph .fav{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;color:var(--orange)}
+.card .ph .fav svg{width:20px;height:20px;fill:currentColor}
+.card .body{padding:13px 16px 15px}
+.card h3{font-size:20px;font-weight:700;letter-spacing:-.2px}
+.meta{display:flex;gap:16px;margin-top:6px;font-size:16px;color:var(--muted);font-weight:550}
+.meta span{display:flex;align-items:center;gap:6px}
+.meta svg{width:19px;height:19px;color:var(--blue)}
+
+/* detail */
+.hero{height:190px;border-radius:24px;background-size:cover;background-position:center 60%;position:relative;overflow:hidden;flex:none}
+.hero .over{position:absolute;left:16px;bottom:16px;right:16px;padding:16px 20px;display:flex;align-items:center;gap:18px;border-radius:20px}
+.hero h2{font-size:32px;font-weight:750;letter-spacing:-.5px}
+.hero .tags{display:flex;gap:8px;margin-top:6px}
+.tag{font-size:15px;font-weight:650;border-radius:999px;padding:4px 12px;background:var(--orange-soft);color:var(--orange-d)}
+.tag.b{background:var(--blue-soft);color:var(--blue-d)}
+.hero .acts{margin-left:auto;display:flex;gap:10px}
+.cols{display:grid;grid-template-columns:400px 1fr;gap:16px;min-height:0;flex:1}
+.panel{padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden}
+.panel h4{font-size:21px;font-weight:700;display:flex;align-items:center;gap:10px}
+.panel h4 svg{color:var(--orange)}
+.stepper{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:17px;font-weight:650}
+.stepper i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);font-style:normal;font-size:22px;color:var(--blue-d)}
+.ing{display:flex;align-items:center;gap:12px;min-height:46px;font-size:18px;border-bottom:1px solid var(--line)}
+.ing:last-child{border:0}
+.ing .amt{width:92px;font-weight:700;color:var(--ink)}
+.ing .nm{color:var(--ink-2)}
+.ing .go{margin-left:auto;color:var(--blue);display:flex;align-items:center;gap:4px;font-size:15px;font-weight:600}
+.ing .go svg{width:18px;height:18px}
+.step{display:flex;gap:14px;font-size:18px;line-height:1.5;color:var(--ink-2);padding:6px 0}
+.step .n{width:36px;height:36px;flex:none;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px}
+.tbtn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px;margin-left:6px;border-radius:999px;background:var(--blue-soft);color:var(--blue-d);font-weight:700;font-size:16px;vertical-align:middle;border:1px solid rgba(28,100,217,.22)}
+.tbtn svg{width:18px;height:18px}
+.hl{background:linear-gradient(transparent 58%,rgba(255,180,120,.45) 58%);font-weight:650;color:var(--ink)}
+.links{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+.vid{height:104px;border-radius:16px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.vid:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.6))}
+.vid .play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:62px;height:44px;border-radius:13px;background:#FF0033;display:grid;place-items:center;z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.vid .play:after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.vid .cap{position:absolute;left:12px;bottom:9px;right:12px;color:#fff;font-size:15px;font-weight:650;z-index:2}
+.site{border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.75);padding:12px 14px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.site .dom{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted);font-weight:600}
+.site .dom img{width:20px;height:20px;border-radius:5px}
+.site b{font-size:17px}
+.addlink{font-size:16px;color:var(--blue-d);font-weight:700;display:flex;align-items:center;gap:6px}
+
+/* cooking */
+.cook{grid-template-columns:1fr;}
+.cookbar{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 22px;margin:0 16px}
+.cookbar h3{font-size:22px;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;font-size:16px;font-weight:650}
+.pill.awake{background:#E6F6EC;color:var(--green)}
+.pill svg{width:20px;height:20px}
+.cookgrid{display:grid;grid-template-columns:330px 1fr 320px;gap:16px;padding:16px;min-height:0;height:100%}
+.chk{display:flex;align-items:center;gap:14px;min-height:54px;font-size:19px;border-bottom:1px solid var(--line)}
+.chk:last-child{border:0}
+.box{width:34px;height:34px;border-radius:10px;border:2.5px solid rgba(19,32,58,.35);flex:none;display:grid;place-items:center;background:#fff}
+.chk.done .box{background:var(--green);border-color:var(--green);color:#fff}
+.chk.done .box svg{width:22px;height:22px;stroke-width:3}
+.chk.done span{color:#7A8499;text-decoration:line-through;text-decoration-thickness:2px}
+.chk b{font-weight:700;color:var(--ink);margin-right:4px}
+.stage{padding:26px 34px;display:flex;flex-direction:column;gap:18px}
+.prog{display:flex;gap:6px}
+.prog i{height:8px;flex:1;border-radius:9px;background:rgba(19,32,58,.10)}
+.prog i.d{background:var(--green)} .prog i.c{background:var(--orange)}
+.stepno{font-size:18px;font-weight:700;color:var(--orange-d);text-transform:uppercase;letter-spacing:.6px}
+.bigstep{font-size:33px;line-height:1.38;font-weight:550;color:var(--ink);letter-spacing:-.2px}
+.bigstep .hl{font-weight:750}
+.tbig{display:flex;align-items:center;gap:14px;height:70px;padding:0 26px;border-radius:20px;font-size:22px;font-weight:700;color:#fff;background:linear-gradient(180deg,#2F78EE,#1C5FCF);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 24px rgba(28,95,207,.3);align-self:flex-start}
+.tbig svg{width:30px;height:30px}
+.navrow{margin-top:auto;display:flex;gap:14px}
+.navrow .btn{height:72px;font-size:21px;flex:1;border-radius:20px}
+.navrow .btn svg{width:28px;height:28px}
+.mark{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:650;color:var(--ink-2)}
+.timers{padding:18px;display:flex;flex-direction:column;gap:12px}
+.timer{border-radius:18px;padding:14px 16px;background:rgba(255,255,255,.82);border:1px solid var(--line);display:flex;align-items:center;gap:14px}
+.ring{width:70px;height:70px;flex:none;position:relative}
+.ring svg{width:70px;height:70px;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--muted)}
+.timer .tv{font-size:34px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.5px;line-height:1}
+.timer .tl{font-size:16px;color:var(--muted);margin-top:4px;font-weight:600}
+.timer .tb{display:flex;gap:6px;margin-top:8px}
+.timer .tb i{white-space:nowrap;height:36px;min-width:36px;padding:0 10px;border-radius:10px;display:grid;place-items:center;font-style:normal;background:var(--blue-soft);color:var(--blue-d);font-size:15px;font-weight:700}
+.timer .tb i svg{width:18px;height:18px}
+.timer.done{background:linear-gradient(180deg,#FFF3E8,#FFE4CF);border-color:rgba(238,106,26,.45);box-shadow:0 0 0 4px rgba(238,106,26,.15)}
+.timer.done .tv{color:var(--orange-d)}
+.timer.done .tb i{background:var(--orange);color:#fff}
+.bell{width:70px;height:70px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:#fff;flex:none;box-shadow:0 8px 18px rgba(226,86,12,.35)}
+.bell svg{width:34px;height:34px}
+
+/* add */
+.seg{display:inline-flex;padding:5px;border-radius:18px;gap:4px;align-self:flex-start}
+.seg span{height:52px;display:flex;align-items:center;gap:10px;padding:0 22px;border-radius:14px;font-size:18px;font-weight:650;color:var(--ink-2)}
+.seg span.on{background:#fff;color:var(--orange-d);box-shadow:0 4px 12px rgba(19,32,58,.10)}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:16px;font-weight:700;color:var(--ink-2)}
+.input{height:56px;border-radius:14px;background:#fff;border:1.5px solid rgba(19,32,58,.16);display:flex;align-items:center;padding:0 16px;font-size:18px;color:var(--ink);gap:10px}
+.input.focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(28,100,217,.15)}
+.input .ph{color:#8792A6}
+.row{display:flex;gap:12px;align-items:flex-end}
+.found{display:flex;gap:16px;align-items:center;padding:14px;border-radius:18px;background:rgba(255,255,255,.8);border:1px solid var(--line)}
+.found .th{width:168px;height:96px;border-radius:12px;background-size:cover;background-position:center;position:relative;flex:none}
+.found .th .ytlogo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:28px;border-radius:8px}
+.okline{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:650;color:var(--green)}
+.okline svg{width:20px;height:20px}
+.ai{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:linear-gradient(180deg,rgba(234,242,255,.95),rgba(222,235,255,.8));border:1px solid rgba(28,100,217,.22)}
+.ai .ic{width:46px;height:46px;border-radius:14px;background:linear-gradient(150deg,#3B86F5,#1C5FCF);color:#fff;display:grid;place-items:center;flex:none}
+.toggle{width:58px;height:34px;border-radius:999px;background:var(--blue);position:relative;flex:none;margin-left:auto}
+.toggle:after{content:"";position:absolute;right:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.ingrow{display:grid;grid-template-columns:90px 110px 1fr 40px;gap:8px}
+.ingrow .input{height:50px;font-size:17px}
+.del{display:grid;place-items:center;color:#9AA3B5}
+.photo{height:150px;border-radius:16px;background-size:cover;background-position:center;position:relative}
+.photo span{position:absolute;right:10px;bottom:10px;font-size:15px;font-weight:650;background:rgba(255,255,255,.9);border-radius:999px;padding:6px 12px;display:flex;gap:6px;align-items:center}
+.photo span svg{width:18px;height:18px}
+
+/* ingredient */
+.ingcols{display:grid;grid-template-columns:290px 1fr;gap:16px;min-height:0;flex:1}
+.res{display:flex;align-items:center;gap:12px;height:62px;padding:0 12px;border-radius:14px;font-size:18px;font-weight:600}
+.res img{width:42px;height:42px;border-radius:10px;object-fit:cover}
+.res small{display:block;font-size:15px;color:var(--muted);font-weight:500}
+.res.on{background:linear-gradient(180deg,rgba(255,241,230,.95),rgba(255,231,212,.85));box-shadow:inset 0 0 0 1px rgba(238,106,26,.25)}
+.res .ch{margin-left:auto;color:var(--muted)}
+.ihead{display:flex;gap:18px;align-items:center}
+.ihead img{width:96px;height:96px;border-radius:20px;object-fit:cover;box-shadow:0 8px 20px rgba(19,32,58,.15)}
+.ihead h2{font-size:34px;font-weight:750;letter-spacing:-.5px}
+.used{display:flex;gap:12px}
+.mini{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:14px;background:rgba(255,255,255,.8);border:1px solid var(--line);font-size:16px;font-weight:650}
+.mini img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.store{height:64px;border-radius:16px;background:rgba(255,255,255,.85);border:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 14px;font-size:18px;font-weight:650;position:relative}
+.store img{width:34px;height:34px;border-radius:8px}
+.store svg{margin-left:auto;width:20px;height:20px;color:var(--blue)}
+.store.fav{border:2px solid var(--orange);background:linear-gradient(180deg,#FFF8F2,#FFEEDF)}
+.store.fav:before{content:"My store";position:absolute;top:-11px;left:12px;font-size:13px;font-weight:750;color:#fff;background:var(--orange);border-radius:999px;padding:2px 9px}
+.notes{border-radius:14px;background:#fff;border:1.5px solid rgba(19,32,58,.16);padding:12px 16px;font-size:18px;line-height:1.5;color:var(--ink-2);min-height:80px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="book" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/><path d="M8 7h8"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></symbol>
+ <symbol id="pot" viewBox="0 0 24 24"><path d="M2 11h20"/><path d="M4 11v6a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-6"/><path d="M9 7.5c0-1.5 1.2-1.5 1.2-3M14 7.5c0-1.5 1.2-1.5 1.2-3"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M11 6h10M11 12h10M11 18h10"/><path d="m3 6 1.6 1.6L7.5 4.7M3 12l1.6 1.6 2.9-2.9M3 18l1.6 1.6 2.9-2.9"/></symbol>
+ <symbol id="basket" viewBox="0 0 24 24"><path d="M3 10h18l-1.8 9.2a2 2 0 0 1-2 1.8H6.8a2 2 0 0 1-2-1.8z"/><path d="m8 10 3-6M16 10l-3-6M9 14v3M15 14v3M12 14v3"/></symbol>
+ <symbol id="sliders" viewBox="0 0 24 24"><path d="M4 6h9M18 6h2M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15.5" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+ <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.2 14.2A6.5 6.5 0 0 1 21.5 20"/></symbol>
+ <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1 1"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1-1"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+ <symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.8l2.4 1.6M9.5 2.5h5M19 6l-1.4 1.4"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+ <symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+ <symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+ <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+ <symbol id="cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 7H6"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+ <symbol id="camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+ <symbol id="keyb" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+ <symbol id="note" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></symbol>
+ <symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+</svg>
+
+<div class="page-head">
+  <h1>Recipes — screen sketches</h1>
+  <p>Five main screens before building. Liquid-glass panels on a white base, orange as the main accent, blue as the second. Body text is 18px, buttons are 46–72px tall, every action has an icon and a word.</p>
+  <div class="swatches">
+    <div class="sw"><i style="background:#fff"></i>White base</div>
+    <div class="sw"><i style="background:#EE6A1A"></i>Orange — main actions</div>
+    <div class="sw"><i style="background:#1C64D9"></i>Blue — timers, links, second actions</div>
+    <div class="sw"><i style="background:#13203A"></i>Ink text</div>
+  </div>
+</div>
+
+<!-- ======================= 1. LIBRARY ======================= -->
+<div class="label" id="s1-label"><b>1</b><span>Home / library</span><em>Search sits on top; tags are one tap; cards show time, servings and a video badge.</em></div>
+<div class="app" id="s1">
+  <div class="titlebar"><div class="logo"><svg class="i"><use href="#pot"/></svg></div>Recipes<div class="wc"><span>—</span><span>☐</span><span>✕</span></div></div>
+  <aside class="side glass">
+    <div class="btn primary"><svg class="i"><use href="#plus"/></svg>Add recipe</div>
+    <div class="nav on"><svg class="i"><use href="#book"/></svg>My recipes<span class="count">24</span></div>
+    <div class="nav"><svg class="i"><use href="#basket"/></svg>What can I make?</div>
+    <div class="nav"><svg class="i"><use href="#search"/></svg>Ingredients</div>
+    <div class="nav"><svg class="i"><use href="#cart"/></svg>Shopping list<span class="count">7</span></div>
+    <div class="nav"><svg class="i"><use href="#sliders"/></svg>Settings</div>
+    <div class="foot"><svg class="i"><use href="#shield"/></svg>Saved on this PC</div>
+  </aside>
+  <main class="main">
+    <div style="display:flex;align-items:flex-end;gap:16px">
+      <div><h2 class="title">Good evening</h2><div class="sub">24 recipes · 3 cooked this week</div></div>
+    </div>
+    <div class="search glass"><svg class="i"><use href="#search"/></svg>Search by name, tag or ingredient — try “eggs” or “quick”<span class="kbd">Ctrl K</span></div>
+    <div class="chips">
+      <span class="chip on">All</span>
+      <span class="chip"><svg class="i"><use href="#clock"/></svg>Under 30 min</span>
+      <span class="chip">Dinner</span><span class="chip">Pasta</span><span class="chip">Breakfast</span>
+      <span class="chip"><span class="ytlogo" style="width:24px;height:17px"></span>From YouTube</span>
+      <span class="chip"><svg class="i"><use href="#star"/></svg>Favourites</span>
+    </div>
+    <div class="grid">
+      <div class="card glass"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1588013273468-315fd88ea34c?w=600&h=320&fit=crop)"><span class="badge"><span class="ytlogo" style="width:22px;height:16px"></span>Video</span><span class="fav"><svg class="i"><use href="#star"/></svg></span></div><div class="body"><h3>Spaghetti Carbonara</h3><div class="meta"><span><svg class="i"><use href="#clock"/></svg>25 min</span><span><svg class="i"><use href="#users"/></svg>4</span><span>Pasta</span></div></div></div>
+      <div class="card glass"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&h=320&fit=crop)"></div><div class="body"><h3>Fluffy Buttermilk Pancakes</h3><div class="meta"><span><svg class="i"><use href="#clock"/></svg>20 min</span><span><svg class="i"><use href="#users"/></svg>3</span><span>Breakfast</span></div></div></div>
+      <div class="card glass"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&h=320&fit=crop)"><span class="badge"><svg class="i" style="width:16px;height:16px;color:var(--blue)"><use href="#link"/></svg>Website</span></div><div class="body"><h3>Garlic Shrimp Spaghetti</h3><div class="meta"><span><svg class="i"><use href="#clock"/></svg>30 min</span><span><svg class="i"><use href="#users"/></svg>2</span><span>Seafood</span></div></div></div>
+      <div class="card glass"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1529042410759-befb1204b468?w=600&h=320&fit=crop)"><span class="badge"><span class="ytlogo" style="width:22px;height:16px"></span>Video</span></div><div class="body"><h3>Herb Meatballs</h3><div class="meta"><span><svg class="i"><use href="#clock"/></svg>1 hr 10 min</span><span><svg class="i"><use href="#users"/></svg>6</span><span>Dinner</span></div></div></div>
+      <div class="card glass"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&h=320&fit=crop)"><span class="fav"><svg class="i"><use href="#star"/></svg></span></div><div class="body"><h3>Salmon Power Bowl</h3><div class="meta"><span><svg class="i"><use href="#clock"/></svg>35 min</span><span><svg class="i"><use href="#users"/></svg>2</span><span>Healthy</span></div></div></div>
+      <div class="card glass"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&h=320&fit=crop)"></div><div class="body"><h3>Seeded Rye Loaf</h3><div class="meta"><span><svg class="i"><use href="#clock"/></svg>3 hr 30 min</span><span><svg class="i"><use href="#users"/></svg>12</span><span>Baking</span></div></div></div>
+    </div>
+  </main>
+</div>
+
+<!-- ======================= 2. DETAIL ======================= -->
+<div class="label"><b>2</b><span>Recipe detail</span><em>One big “Start cooking”. Times in steps become timer buttons. Tap an ingredient to see where to buy it.</em></div>
+<div class="app" id="s2">
+  <div class="titlebar"><div class="logo"><svg class="i"><use href="#pot"/></svg></div>Recipes<div class="wc"><span>—</span><span>☐</span><span>✕</span></div></div>
+  <aside class="side glass">
+    <div class="btn primary"><svg class="i"><use href="#plus"/></svg>Add recipe</div>
+    <div class="nav on"><svg class="i"><use href="#book"/></svg>My recipes<span class="count">24</span></div>
+    <div class="nav"><svg class="i"><use href="#basket"/></svg>What can I make?</div>
+    <div class="nav"><svg class="i"><use href="#search"/></svg>Ingredients</div>
+    <div class="nav"><svg class="i"><use href="#cart"/></svg>Shopping list<span class="count">7</span></div>
+    <div class="nav"><svg class="i"><use href="#sliders"/></svg>Settings</div>
+    <div class="foot"><svg class="i"><use href="#shield"/></svg>Saved on this PC</div>
+  </aside>
+  <main class="main">
+    <div class="hero" style="background-image:url(https://images.unsplash.com/photo-1588013273468-315fd88ea34c?w=1400&h=600&fit=crop)">
+      <div class="over glass">
+        <div class="btn plain sm" style="width:46px;padding:0"><svg class="i"><use href="#left"/></svg></div>
+        <div><h2>Spaghetti Carbonara</h2>
+          <div class="tags"><span class="tag">Pasta</span><span class="tag">Dinner</span><span class="tag b">25 min</span><span class="tag b">Serves 4</span></div></div>
+        <div class="acts">
+          <div class="btn plain sm"><svg class="i"><use href="#edit"/></svg>Edit</div>
+          <div class="btn ghost sm"><svg class="i"><use href="#cart"/></svg>Shopping list</div>
+          <div class="btn primary"><svg class="i"><use href="#pot"/></svg>Start cooking</div>
+        </div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="panel glass">
+        <h4><svg class="i"><use href="#basket"/></svg>Ingredients<span class="stepper"><i>−</i>4 servings<i>+</i></span></h4>
+        <div class="ing"><span class="amt">400 g</span><span class="nm">spaghetti</span><span class="go">Buy<svg class="i"><use href="#right"/></svg></span></div>
+        <div class="ing"><span class="amt">150 g</span><span class="nm">guanciale or pancetta</span><span class="go">Buy<svg class="i"><use href="#right"/></svg></span></div>
+        <div class="ing"><span class="amt">4</span><span class="nm">large eggs</span><span class="go">Buy<svg class="i"><use href="#right"/></svg></span></div>
+        <div class="ing"><span class="amt">60 g</span><span class="nm">Pecorino Romano</span><span class="go">Buy<svg class="i"><use href="#right"/></svg></span></div>
+        <div class="ing"><span class="amt">2 tsp</span><span class="nm">black pepper, cracked</span><span class="go">Buy<svg class="i"><use href="#right"/></svg></span></div>
+        <div class="ing"><span class="amt">1 tbsp</span><span class="nm">salt, for the water</span><span class="go">Buy<svg class="i"><use href="#right"/></svg></span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
+        <div class="panel glass" style="flex:1">
+          <h4><svg class="i"><use href="#list"/></svg>Steps</h4>
+          <div class="step"><span class="n">1</span><div>Bring a large pot of salted water to a boil. Cut the guanciale into thin strips.</div></div>
+          <div class="step"><span class="n">2</span><div>Fry the guanciale over medium heat <span class="hl">for 8 minutes</span> until crisp. <span class="tbtn"><svg class="i"><use href="#timer"/></svg>8 min</span></div></div>
+          <div class="step"><span class="n">3</span><div>Cook the spaghetti <span class="hl">10 minutes</span>, until al dente. <span class="tbtn"><svg class="i"><use href="#timer"/></svg>10 min</span></div></div>
+          <div class="step"><span class="n">4</span><div>Whisk the eggs with the Pecorino and plenty of pepper…</div></div>
+        </div>
+        <div class="panel glass" style="flex:none;gap:12px">
+          <h4><svg class="i"><use href="#link"/></svg>Links<span class="addlink" style="margin-left:auto"><svg class="i" style="width:20px;height:20px;color:var(--blue)"><use href="#plus"/></svg>Add link</span></h4>
+          <div class="links">
+            <div class="vid" style="background-image:url(https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=700&h=300&fit=crop)"><span class="play"></span><span class="cap">How to make real Carbonara · 8:42</span></div>
+            <div class="site"><div class="dom"><img src="https://www.google.com/s2/favicons?domain=seriouseats.com&sz=64">seriouseats.com</div><b>The Best Spaghetti Carbonara</b><span class="addlink">Open in browser<svg class="i" style="width:18px;height:18px"><use href="#ext"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ======================= 3. COOKING MODE ======================= -->
+<div class="label"><b>3</b><span>Cooking mode</span><em>Full window, huge text, ingredient ticks on the left, several timers on the right, screen stays awake.</em></div>
+<div class="app cook" id="s3">
+  <div class="titlebar" style="grid-column:1"><div class="logo"><svg class="i"><use href="#pot"/></svg></div>Recipes<div class="wc"><span>—</span><span>☐</span><span>✕</span></div></div>
+  <div style="display:flex;flex-direction:column;min-height:0">
+    <div class="cookbar glass">
+      <div class="btn plain sm"><svg class="i"><use href="#x"/></svg>Exit</div>
+      <h3>Spaghetti Carbonara</h3>
+      <span class="pill awake" style="margin-left:auto"><svg class="i"><use href="#sun"/></svg>Screen stays on</span>
+      <span class="pill" style="background:var(--blue-soft);color:var(--blue-d)"><svg class="i"><use href="#users"/></svg>4 servings</span>
+    </div>
+    <div class="cookgrid">
+      <div class="panel glass">
+        <h4><svg class="i"><use href="#basket"/></svg>Ingredients <span style="margin-left:auto;font-size:16px;color:var(--muted);font-weight:600">3 of 6</span></h4>
+        <div class="chk done"><span class="box"><svg class="i"><use href="#check"/></svg></span><span><b>400 g</b> spaghetti</span></div>
+        <div class="chk done"><span class="box"><svg class="i"><use href="#check"/></svg></span><span><b>150 g</b> guanciale</span></div>
+        <div class="chk done"><span class="box"><svg class="i"><use href="#check"/></svg></span><span><b>1 tbsp</b> salt</span></div>
+        <div class="chk"><span class="box"></span><span><b>4</b> large eggs</span></div>
+        <div class="chk"><span class="box"></span><span><b>60 g</b> Pecorino Romano</span></div>
+        <div class="chk"><span class="box"></span><span><b>2 tsp</b> black pepper</span></div>
+      </div>
+      <div class="stage glass">
+        <div class="prog"><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i></div>
+        <div class="stepno">Step 3 of 6</div>
+        <div class="bigstep">Add the spaghetti to the boiling water and cook for <span class="hl">10 minutes</span>, until al dente. Save one cup of the pasta water before draining.</div>
+        <div class="tbig"><svg class="i"><use href="#timer"/></svg>Start 10 min timer</div>
+        <div class="mark"><span class="box" style="width:38px;height:38px"></span>Mark this step done</div>
+        <div class="navrow">
+          <div class="btn plain"><svg class="i"><use href="#left"/></svg>Back</div>
+          <div class="btn primary"><span>Next step</span><svg class="i"><use href="#right"/></svg></div>
+        </div>
+      </div>
+      <div class="timers glass">
+        <h4 style="font-size:21px;font-weight:700;display:flex;gap:10px;align-items:center"><svg class="i" style="color:var(--blue)"><use href="#timer"/></svg>Timers</h4>
+        <div class="timer done">
+          <div class="bell"><svg class="i"><use href="#bell"/></svg></div>
+          <div><div class="tv">Done!</div><div class="tl">Step 2 · Fry guanciale</div><div class="tb"><i>Stop</i><i>+1 min</i></div></div>
+        </div>
+        <div class="timer">
+          <div class="ring"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="none" stroke="rgba(19,32,58,.1)" stroke-width="7"/><circle cx="35" cy="35" r="30" fill="none" stroke="#1C64D9" stroke-width="7" stroke-linecap="round" stroke-dasharray="188.5" stroke-dasharray="188.5" stroke-dashoffset="52"/></svg></div>
+          <div><div class="tv">7:14</div><div class="tl">Step 3 · Spaghetti</div><div class="tb"><i><svg class="i"><use href="#pause"/></svg></i><i>+1 min</i><i><svg class="i"><use href="#x"/></svg></i></div></div>
+        </div>
+        <div class="timer">
+          <div class="ring"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="none" stroke="rgba(19,32,58,.1)" stroke-width="7"/><circle cx="35" cy="35" r="30" fill="none" stroke="#EE6A1A" stroke-width="7" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="140"/></svg></div>
+          <div><div class="tv">1:02:30</div><div class="tl">Bread · prove dough</div><div class="tb"><i><svg class="i"><use href="#pause"/></svg></i><i>+1 min</i><i><svg class="i"><use href="#x"/></svg></i></div></div>
+        </div>
+        <div class="btn plain sm" style="margin-top:auto"><svg class="i"><use href="#plus"/></svg>Custom timer</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= 4. ADD RECIPE ======================= -->
+<div class="label"><b>4</b><span>Add recipe</span><em>Paste a link (website or YouTube) or type it in. Everything found is filled in and stays editable.</em></div>
+<div class="app" id="s4">
+  <div class="titlebar"><div class="logo"><svg class="i"><use href="#pot"/></svg></div>Recipes<div class="wc"><span>—</span><span>☐</span><span>✕</span></div></div>
+  <aside class="side glass">
+    <div class="btn primary"><svg class="i"><use href="#plus"/></svg>Add recipe</div>
+    <div class="nav"><svg class="i"><use href="#book"/></svg>My recipes<span class="count">24</span></div>
+    <div class="nav"><svg class="i"><use href="#basket"/></svg>What can I make?</div>
+    <div class="nav"><svg class="i"><use href="#search"/></svg>Ingredients</div>
+    <div class="nav"><svg class="i"><use href="#cart"/></svg>Shopping list<span class="count">7</span></div>
+    <div class="nav"><svg class="i"><use href="#sliders"/></svg>Settings</div>
+    <div class="foot"><svg class="i"><use href="#shield"/></svg>Saved on this PC</div>
+  </aside>
+  <main class="main">
+    <div style="display:flex;align-items:center;gap:20px">
+      <h2 class="title">Add a recipe</h2>
+      <div class="seg glass"><span class="on"><svg class="i"><use href="#link"/></svg>From a link</span><span><svg class="i"><use href="#keyb"/></svg>Type it in</span></div>
+      <div class="btn primary" style="margin-left:auto"><svg class="i"><use href="#check"/></svg>Save recipe</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;min-height:0">
+      <div class="panel glass" style="gap:14px">
+        <div class="field"><label>Paste a recipe page or YouTube link</label>
+          <div class="row"><div class="input focus" style="flex:1"><svg class="i" style="color:var(--blue)"><use href="#link"/></svg>youtu.be/xc4vC2yVZ4M</div><div class="btn blue">Get recipe</div></div></div>
+        <div class="found">
+          <div class="th" style="background-image:url(https://images.unsplash.com/photo-1529042410759-befb1204b468?w=400&h=230&fit=crop)"><span class="ytlogo"></span></div>
+          <div><div style="font-size:19px;font-weight:700;line-height:1.3">Juicy Herb Meatballs — Easy Weeknight Dinner</div>
+          <div style="font-size:16px;color:var(--muted);margin:4px 0 6px">Kitchen channel · 12:05</div>
+          <div class="okline"><svg class="i"><use href="#check"/></svg>Title, photo and video link added</div></div>
+        </div>
+        <div class="ai">
+          <div class="ic"><svg class="i"><use href="#spark"/></svg></div>
+          <div><div style="font-size:18px;font-weight:700">Pull out ingredients &amp; steps with AI</div><div style="font-size:16px;color:var(--ink-2)">Reads the video description. Uses your own Anthropic key from Settings.</div></div>
+          <span class="toggle"></span>
+        </div>
+        <div class="okline" style="color:var(--blue-d)"><svg class="i"><use href="#spark"/></svg>Found 9 ingredients and 6 steps — check them on the right</div>
+        <div style="font-size:16px;color:var(--muted);line-height:1.5;margin-top:auto">Recipe websites fill in automatically when they publish recipe data (most big sites do). No key is needed for that.</div>
+      </div>
+      <div class="panel glass" style="gap:12px">
+        <div style="display:grid;grid-template-columns:200px 1fr;gap:14px">
+          <div class="photo" style="background-image:url(https://images.unsplash.com/photo-1529042410759-befb1204b468?w=400&h=300&fit=crop)"><span><svg class="i"><use href="#camera"/></svg>Change</span></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="field"><label>Title</label><div class="input">Juicy Herb Meatballs</div></div>
+            <div class="row"><div class="field" style="flex:1"><label>Serves</label><div class="input">6</div></div><div class="field" style="flex:1.4"><label>Total time</label><div class="input">1 hr 10 min</div></div></div>
+          </div>
+        </div>
+        <div class="field"><label>Ingredients</label></div>
+        <div class="ingrow"><div class="input">500</div><div class="input">g</div><div class="input">ground beef</div><span class="del"><svg class="i"><use href="#trash"/></svg></span></div>
+        <div class="ingrow"><div class="input">1</div><div class="input">—</div><div class="input">large egg</div><span class="del"><svg class="i"><use href="#trash"/></svg></span></div>
+        <div class="ingrow"><div class="input">½</div><div class="input">cup</div><div class="input">breadcrumbs</div><span class="del"><svg class="i"><use href="#trash"/></svg></span></div>
+        <div class="addlink"><svg class="i" style="width:20px;height:20px"><use href="#plus"/></svg>Add ingredient</div>
+        <div class="field"><label>Tags</label><div class="chips"><span class="chip">Dinner</span><span class="chip">Beef</span><span class="chip" style="color:var(--blue-d)">+ Add tag</span></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ======================= 5. INGREDIENT ======================= -->
+<div class="label"><b>5</b><span>Ingredient search &amp; where to buy</span><em>Every ingredient has a page: recipes that use it, one-tap store searches, your own store and notes.</em></div>
+<div class="app" id="s5">
+  <div class="titlebar"><div class="logo"><svg class="i"><use href="#pot"/></svg></div>Recipes<div class="wc"><span>—</span><span>☐</span><span>✕</span></div></div>
+  <aside class="side glass">
+    <div class="btn primary"><svg class="i"><use href="#plus"/></svg>Add recipe</div>
+    <div class="nav"><svg class="i"><use href="#book"/></svg>My recipes<span class="count">24</span></div>
+    <div class="nav"><svg class="i"><use href="#basket"/></svg>What can I make?</div>
+    <div class="nav on"><svg class="i"><use href="#search"/></svg>Ingredients</div>
+    <div class="nav"><svg class="i"><use href="#cart"/></svg>Shopping list<span class="count">7</span></div>
+    <div class="nav"><svg class="i"><use href="#sliders"/></svg>Settings</div>
+    <div class="foot"><svg class="i"><use href="#shield"/></svg>Saved on this PC</div>
+  </aside>
+  <main class="main">
+    <div class="ingcols">
+      <div class="panel glass" style="gap:8px">
+        <div class="input focus" style="margin-bottom:6px"><svg class="i" style="color:var(--blue)"><use href="#search"/></svg>egg</div>
+        <div class="res on"><img src="https://images.unsplash.com/photo-1587486913049-53fc88980cfc?w=120&h=120&fit=crop"><div>Eggs<small>in 4 recipes</small></div><svg class="i ch"><use href="#right"/></svg></div>
+                <div class="res"><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=120&h=120&fit=crop"><div>Egg noodles<small>in 1 recipe</small></div><svg class="i ch"><use href="#right"/></svg></div>
+        <div style="font-size:16px;color:var(--muted);margin-top:auto;line-height:1.5">All 58 ingredients from your recipes, A–Z. Tap one to see where to buy it.</div>
+      </div>
+      <div class="panel glass" style="gap:16px;padding:22px 24px">
+        <div class="ihead"><img src="https://images.unsplash.com/photo-1587486913049-53fc88980cfc?w=240&h=240&fit=crop">
+          <div><h2>Eggs</h2><div class="sub">Used in 4 of your recipes</div></div>
+          <div class="btn ghost sm" style="margin-left:auto"><svg class="i"><use href="#cart"/></svg>Add to shopping list</div></div>
+        <div class="used">
+          <div class="mini"><img src="https://images.unsplash.com/photo-1588013273468-315fd88ea34c?w=100&h=100&fit=crop">Carbonara</div>
+          <div class="mini"><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=100&h=100&fit=crop">Pancakes</div>
+          <div class="mini"><img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?w=100&h=100&fit=crop">Meatballs</div>
+          <div class="mini" style="padding:8px 16px;color:var(--blue-d)">+1 more</div>
+        </div>
+        <h4 style="font-size:21px;font-weight:700;display:flex;gap:10px;align-items:center"><svg class="i" style="color:var(--orange)"><use href="#cart"/></svg>Where to buy <span style="font-size:16px;color:var(--muted);font-weight:500">— opens a search in your browser</span></h4>
+        <div class="stores">
+          <div class="store fav"><img src="https://www.google.com/s2/favicons?domain=traderjoes.com&sz=64">Trader Joe's<svg class="i"><use href="#ext"/></svg></div>
+          <div class="store"><img src="https://www.google.com/s2/favicons?domain=walmart.com&sz=64">Walmart<svg class="i"><use href="#ext"/></svg></div>
+          <div class="store"><img src="https://www.google.com/s2/favicons?domain=target.com&sz=64">Target<svg class="i"><use href="#ext"/></svg></div>
+          <div class="store"><img src="https://www.google.com/s2/favicons?domain=kroger.com&sz=64">Kroger<svg class="i"><use href="#ext"/></svg></div>
+          <div class="store"><img src="https://www.google.com/s2/favicons?domain=amazon.com&sz=64">Amazon<svg class="i"><use href="#ext"/></svg></div>
+          <div class="store"><img src="https://www.google.com/s2/favicons?domain=instacart.com&sz=64">Instacart<svg class="i"><use href="#ext"/></svg></div>
+          <div class="store"><img src="https://www.google.com/s2/favicons?domain=costco.com&sz=64">Costco<svg class="i"><use href="#ext"/></svg></div>
+          <div class="store"><img src="https://www.google.com/s2/favicons?domain=wholefoodsmarket.com&sz=64">Whole Foods<svg class="i"><use href="#ext"/></svg></div>
+          <div class="store" style="color:var(--blue-d)"><svg class="i" style="margin:0;color:var(--blue)"><use href="#plus"/></svg>Add a store</div>
+        </div>
+        <div style="display:grid;grid-template-columns:300px 1fr;gap:14px">
+          <div class="field"><label>My store for eggs</label><div class="input"><svg class="i" style="color:var(--orange);fill:var(--orange)"><use href="#star"/></svg>Trader Joe's<svg class="i" style="margin-left:auto;transform:rotate(90deg);color:var(--muted)"><use href="#right"/></svg></div></div>
+          <div class="field"><label>My notes</label><div class="notes" style="min-height:56px;padding:14px 16px">Pasture-raised, large. Back wall, next to the milk.</div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
