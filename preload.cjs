@@ -4,6 +4,7 @@ const { ipcRenderer, contextBridge } = require('electron');
 const call = (name) => (...a) => ipcRenderer.invoke(name, ...a);
 
 contextBridge.exposeInMainWorld('desk', {
+  platform: process.platform,
   load: call('data:load'),
   save: call('data:save'),
   recipeFromLink: call('link:recipe'),

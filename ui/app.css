@@ -26,6 +26,7 @@ svg.fill{fill:currentColor}
 ::-webkit-scrollbar-thumb{background:rgba(19,32,58,.18);border-radius:10px;border:3px solid transparent;background-clip:padding-box}
 ::-webkit-scrollbar-thumb:hover{background-color:rgba(19,32,58,.3)}
 
+.os-mac #titlebar{padding-left:88px}
 #titlebar{height:44px;display:flex;align-items:center;gap:10px;padding:0 18px;font-size:15px;font-weight:600;color:var(--ink-2);-webkit-app-region:drag;user-select:none}
 .logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(150deg,#FF8A3D,#E2560C);display:grid;place-items:center;color:#fff;box-shadow:0 3px 8px rgba(226,86,12,.35)}
 .logo svg{width:16px;height:16px}

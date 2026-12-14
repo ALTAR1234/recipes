@@ -1,3 +1,4 @@
+if (window.desk && window.desk.platform === 'darwin') document.documentElement.classList.add('os-mac');
 'use strict';
 // Recipes: the whole page. Plain JavaScript, one state object, views drawn as HTML strings.
 const P = window.Parse;
@@ -172,7 +173,7 @@ function renderSide() {
     <button class="nav${on('ingredients')}" data-act="nav" data-to="ingredients">${ic('search')}Ingredients</button>
     <button class="nav${on('shopping')}" data-act="nav" data-to="shopping">${ic('cart')}Shopping list${left ? `<span class="count">${left}</span>` : ''}</button>
     <button class="nav${on('settings')}" data-act="nav" data-to="settings">${ic('sliders')}Settings</button>
-    <div class="foot">${ic('shield')}Saved on this PC</div>`;
+    <div class="foot">${ic('shield')}Saved on this computer</div>`;
 }
 
 function card(r, extra = '') {
@@ -567,10 +568,10 @@ VIEWS.settings = () => {
   <section class="panel glass"><h2>${ic('spark')}AI helper <span class="right muted small">optional</span></h2>
     <p class="muted">With your own Anthropic API key, the app can read a YouTube video's description or a recipe page that has no recipe data, and write out the ingredients and steps for you. It uses Claude Opus 5.5. Each use is billed to your key.</p>
     ${ui.keySaved
-      ? `<div class="settings-row"><span class="okline" style="font-size:18px">${ic('check')}<span>Your key is saved, encrypted with Windows secure storage.</span></span><span class="grow"></span><button class="btn danger sm" data-act="rmkey">${ic('trash')}Remove key</button></div>
+      ? `<div class="settings-row"><span class="okline" style="font-size:18px">${ic('check')}<span>Your key is saved, encrypted with your computer’s secure storage.</span></span><span class="grow"></span><button class="btn danger sm" data-act="rmkey">${ic('trash')}Remove key</button></div>
          <button class="check" data-act="useai"><span class="box${s.useAi !== false ? ' on' : ''}">${ic('check')}</span>Turn on AI by default when adding from a link</button>`
       : `<div class="row end"><div class="field" style="flex:1"><label for="apikey">Anthropic API key</label><input id="apikey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></div><button class="btn blue" data-act="savekey">${ic('key')}Save key</button></div>
-         <div class="hint">${ui.keySecure ? 'The key is encrypted with Windows secure storage and only sent to Anthropic.' : 'Windows secure storage is not available, so a key can’t be saved on this PC.'} Get a key at console.anthropic.com.</div>`}
+         <div class="hint">${ui.keySecure ? 'The key is encrypted with your computer’s secure storage and only sent to Anthropic.' : 'Secure storage is not available, so a key can’t be saved on this computer.'} Get a key at console.anthropic.com.</div>`}
   </section>
   <section class="panel glass"><h2>${ic('text')}Text size</h2>
     <div class="seg" style="background:rgba(19,32,58,.06)"><button class="${s.textSize !== 'xl' ? 'on' : ''}" data-act="textsize" data-v="large">Large</button><button class="${s.textSize === 'xl' ? 'on' : ''}" data-act="textsize" data-v="xl" style="font-size:20px">Extra large</button></div>
@@ -583,7 +584,7 @@ VIEWS.settings = () => {
       <button class="btn blue" data-act="addstore">${ic('plus')}Add store</button></div>
   </section>
   <section class="panel glass"><h2>${ic('shield')}Your data</h2>
-    <p class="muted">Recipes, photos and lists are kept on this PC only. Make a backup file to keep them safe or move them to another PC.</p>
+    <p class="muted">Recipes, photos and lists are kept on this computer only. Make a backup file to keep them safe or move them to another computer.</p>
     <div class="row" style="flex-wrap:wrap"><button class="btn blue sm" data-act="export">${ic('download')}Save a backup</button><button class="btn plain sm" data-act="import">${ic('upload')}Restore a backup</button><button class="btn plain sm" data-act="folder">${ic('folder')}Open data folder</button></div>
   </section>`;
 };

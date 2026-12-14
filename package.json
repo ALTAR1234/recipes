@@ -8,7 +8,8 @@
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win nsis",
-    "dist:mac": "electron-builder --mac dmg zip --arm64 --x64"
+    "dist:mac": "electron-builder --mac dmg zip --arm64 --x64",
+    "dist:mac-zip": "node tools/mac-zip.cjs"
   },
   "build": {
     "appId": "com.aireason.recipes",

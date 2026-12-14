@@ -31,7 +31,10 @@ function createWindow() {
   win = new BrowserWindow({
     width: 1400, height: 920, minWidth: 1040, minHeight: 680, show: false,
     title: 'Recipes', icon: path.join(__dirname, 'icon.png'), backgroundColor: '#F5F7FB',
-    titleBarStyle: 'hidden', titleBarOverlay: { color: '#00000000', symbolColor: '#13203A', height: BAR_HEIGHT },
+    titleBarStyle: 'hidden',
+    ...(process.platform === 'darwin'
+      ? { trafficLightPosition: { x: 18, y: 15 } }
+      : { titleBarOverlay: { color: '#00000000', symbolColor: '#13203A', height: BAR_HEIGHT } }),
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: true },
   });
   win.once('ready-to-show', () => win.show());

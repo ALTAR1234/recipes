@@ -27,7 +27,14 @@ RECIPES_DATA_DIR=<empty folder> RECIPES_TEST=tools/test.cjs npx electron .
 
 ## Mac
 
-A Mac build has to be made on a Mac. Either run `sh build-mac.sh` on a Mac (needs Node 20+), or push this
-repo to GitHub and run the **Mac build** workflow (Actions tab), which uploads the `.dmg` files.
-The app is not notarized: on first open, right-click Recipes › Open, or run
-`xattr -cr /Applications/Recipes.app`.
+Best: on a Mac run `sh build-mac.sh`, or push to GitHub and run the **Mac build** workflow.
+
+From Windows (no Mac needed): `npm run dist`, then build zips from Electron's official Mac runtime
+(`@electron/get` downloads it to the Electron cache):
+
+```
+node tools/mac-zip.cjs <electron-v45.2.1-darwin-arm64.zip> dist/win-unpacked/resources/app.asar dist/Recipes-1.0.0-mac-AppleSilicon.zip
+node tools/mac-zip.cjs <electron-v45.2.1-darwin-x64.zip>   dist/win-unpacked/resources/app.asar dist/Recipes-1.0.0-mac-Intel.zip
+```
+
+These are not signed, so on the Mac run the one Terminal line in tools/mac-readme.txt once.
